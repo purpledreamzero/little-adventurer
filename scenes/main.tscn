@@ -7,7 +7,7 @@
 size = Vector2(260, 24)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ground"]
-size = Vector2(960, 80)
+size = Vector2(250, 80)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_fall"]
 size = Vector2(2400, 80)
@@ -24,7 +24,7 @@ polygon = PackedVector2Array(0, 0, 1920, 0, 1920, 720, 0, 720)
 position = Vector2(120, 600)
 
 [node name="Ground" type="StaticBody2D" parent="."]
-position = Vector2(480, 680)
+position = Vector2(125, 680)
 collision_layer = 1
 collision_mask = 0
 
@@ -33,12 +33,12 @@ shape = SubResource("RectangleShape2D_ground")
 
 [node name="Visual" type="Polygon2D" parent="Ground"]
 color = Color(0.35, 0.25, 0.18, 1)
-polygon = PackedVector2Array(-480, -40, 480, -40, 480, 40, -480, 40)
+polygon = PackedVector2Array(-125, -40, 125, -40, 125, 40, -125, 40)
 
 [node name="Grass" type="Polygon2D" parent="Ground"]
 position = Vector2(0, -40)
 color = Color(0.3, 0.68, 0.3, 1)
-polygon = PackedVector2Array(-480, -8, 480, -8, 480, 8, -480, 8)
+polygon = PackedVector2Array(-125, -8, 125, -8, 125, 8, -125, 8)
 
 [node name="PlatformStart" type="StaticBody2D" parent="."]
 position = Vector2(330, 575)
@@ -66,7 +66,7 @@ color = Color(0.25, 0.72, 0.95, 1)
 polygon = PackedVector2Array(0, -40, 36, -28, 0, -16)
 
 [node name="PlatformUpper1" type="StaticBody2D" parent="."]
-position = Vector2(640, 520)
+position = Vector2(670, 520)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="PlatformUpper1"]
 shape = SubResource("RectangleShape2D_platform")
@@ -81,7 +81,7 @@ color = Color(0.35, 0.72, 0.32, 1)
 polygon = PackedVector2Array(-130, -4, 130, -4, 130, 4, -130, 4)
 
 [node name="PlatformUpper2" type="StaticBody2D" parent="."]
-position = Vector2(940, 465)
+position = Vector2(970, 465)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="PlatformUpper2"]
 shape = SubResource("RectangleShape2D_platform")
@@ -111,7 +111,7 @@ color = Color(0.35, 0.72, 0.32, 1)
 polygon = PackedVector2Array(-130, -4, 130, -4, 130, 4, -130, 4)
 
 [node name="PlatformDown2" type="StaticBody2D" parent="."]
-position = Vector2(1460, 510)
+position = Vector2(1500, 510)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="PlatformDown2"]
 shape = SubResource("RectangleShape2D_platform")
