@@ -1,0 +1,79 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/player.tscn" id="1_player"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_platform"]
+size = Vector2(260, 24)
+
+[node name="Main" type="Node2D"]
+
+[node name="Backdrop" type="Polygon2D" parent="."]
+z_index = -10
+color = Color(0.52, 0.78, 0.94, 1)
+polygon = PackedVector2Array(0, 0, 1920, 0, 1920, 720, 0, 720)
+
+[node name="Player" parent="." instance=ExtResource("1_player")]
+position = Vector2(120, 380)
+
+[node name="Ground" type="StaticBody2D" parent="."]
+position = Vector2(480, 540)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ground"]
+shape = SubResource("RectangleShape2D_platform")
+scale = Vector2(3.7, 3.3)
+
+[node name="Visual" type="Polygon2D" parent="Ground"]
+color = Color(0.35, 0.25, 0.18, 1)
+polygon = PackedVector2Array(-480, -40, 480, -40, 480, 40, -480, 40)
+
+[node name="Grass" type="Polygon2D" parent="Ground"]
+position = Vector2(0, -40)
+color = Color(0.3, 0.68, 0.3, 1)
+polygon = PackedVector2Array(-480, -8, 480, -8, 480, 8, -480, 8)
+
+[node name="PlatformLeft" type="StaticBody2D" parent="."]
+position = Vector2(270, 430)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PlatformLeft"]
+shape = SubResource("RectangleShape2D_platform")
+
+[node name="Visual" type="Polygon2D" parent="PlatformLeft"]
+color = Color(0.55, 0.38, 0.22, 1)
+polygon = PackedVector2Array(-130, -12, 130, -12, 130, 12, -130, 12)
+
+[node name="Grass" type="Polygon2D" parent="PlatformLeft"]
+position = Vector2(0, -10)
+color = Color(0.35, 0.72, 0.32, 1)
+polygon = PackedVector2Array(-130, -4, 130, -4, 130, 4, -130, 4)
+
+[node name="PlatformMiddle" type="StaticBody2D" parent="."]
+position = Vector2(620, 350)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PlatformMiddle"]
+shape = SubResource("RectangleShape2D_platform")
+
+[node name="Visual" type="Polygon2D" parent="PlatformMiddle"]
+color = Color(0.55, 0.38, 0.22, 1)
+polygon = PackedVector2Array(-130, -12, 130, -12, 130, 12, -130, 12)
+
+[node name="Grass" type="Polygon2D" parent="PlatformMiddle"]
+position = Vector2(0, -10)
+color = Color(0.35, 0.72, 0.32, 1)
+polygon = PackedVector2Array(-130, -4, 130, -4, 130, 4, -130, 4)
+
+[node name="PlatformRight" type="StaticBody2D" parent="."]
+position = Vector2(900, 270)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PlatformRight"]
+shape = SubResource("RectangleShape2D_platform")
+
+[node name="Visual" type="Polygon2D" parent="PlatformRight"]
+color = Color(0.55, 0.38, 0.22, 1)
+polygon = PackedVector2Array(-130, -12, 130, -12, 130, 12, -130, 12)
+
+[node name="Grass" type="Polygon2D" parent="PlatformRight"]
+position = Vector2(0, -10)
+color = Color(0.35, 0.72, 0.32, 1)
+polygon = PackedVector2Array(-130, -4, 130, -4, 130, 4, -130, 4)
