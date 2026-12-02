@@ -1,4 +1,4 @@
-[gd_scene load_steps=5 format=3]
+[gd_scene load_steps=6 format=3]
 
 [ext_resource type="PackedScene" path="res://scenes/player.tscn" id="1_player"]
 [ext_resource type="Script" path="res://scripts/main.gd" id="2_main"]
@@ -7,7 +7,10 @@
 size = Vector2(260, 24)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ground"]
-size = Vector2(1920, 80)
+size = Vector2(960, 80)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fall"]
+size = Vector2(2400, 80)
 
 [node name="Main" type="Node2D"]
 script = ExtResource("2_main")
@@ -21,7 +24,7 @@ polygon = PackedVector2Array(0, 0, 1920, 0, 1920, 720, 0, 720)
 position = Vector2(120, 600)
 
 [node name="Ground" type="StaticBody2D" parent="."]
-position = Vector2(960, 680)
+position = Vector2(480, 680)
 collision_layer = 1
 collision_mask = 0
 
@@ -30,12 +33,12 @@ shape = SubResource("RectangleShape2D_ground")
 
 [node name="Visual" type="Polygon2D" parent="Ground"]
 color = Color(0.35, 0.25, 0.18, 1)
-polygon = PackedVector2Array(-960, -40, 960, -40, 960, 40, -960, 40)
+polygon = PackedVector2Array(-480, -40, 480, -40, 480, 40, -480, 40)
 
 [node name="Grass" type="Polygon2D" parent="Ground"]
 position = Vector2(0, -40)
 color = Color(0.3, 0.68, 0.3, 1)
-polygon = PackedVector2Array(-960, -8, 960, -8, 960, 8, -960, 8)
+polygon = PackedVector2Array(-480, -8, 480, -8, 480, 8, -480, 8)
 
 [node name="PlatformStart" type="StaticBody2D" parent="."]
 position = Vector2(330, 575)
@@ -155,6 +158,15 @@ polygon = PackedVector2Array(-3, -60, 3, -60, 3, 20, -3, 20)
 color = Color(1, 0.78, 0.2, 1)
 polygon = PackedVector2Array(3, -58, 44, -45, 3, -32)
 
+[node name="FallArea" type="Area2D" parent="."]
+position = Vector2(960, 820)
+collision_layer = 0
+collision_mask = 2
+monitoring = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="FallArea"]
+shape = SubResource("RectangleShape2D_fall")
+
 [node name="UI" type="CanvasLayer" parent="."]
 
 [node name="CompletionOverlay" type="ColorRect" parent="UI"]
@@ -187,4 +199,35 @@ text = "關卡完成！\n按 R 重新開始"
 horizontal_alignment = 1
 vertical_alignment = 1
 
+[node name="FailureOverlay" type="ColorRect" parent="UI"]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.12, 0.02, 0.03, 0.82)
+
+[node name="FailureLabel" type="Label" parent="UI/FailureOverlay"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -360.0
+offset_top = -80.0
+offset_right = 360.0
+offset_bottom = 80.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.04, 0.08, 0.12, 1)
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 42
+text = "挑戰失敗！\n按 R 重新開始"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[connection signal="body_entered" from="FallArea" to="." method="_on_fall_area_body_entered"]
 [connection signal="body_entered" from="FinishArea" to="." method="_on_finish_area_body_entered"]
